@@ -1,0 +1,15 @@
+# environnement
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# données lourdes (on garde le seed dataset si petit, voir note)
+data_external/
+data_synth/
+outputs/
+
+# OS / éditeur
+.DS_Store
+.vscode/
+.idea/
