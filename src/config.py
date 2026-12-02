@@ -1,0 +1,61 @@
+# src/config.py
+from pathlib import Path
+
+# Paths
+ROOT = Path(__file__).resolve().parent.parent
+DATASET_DIR = ROOT / "dataset"
+EXTERNAL_DIR = ROOT / "data_external"
+SYNTH_DIR = ROOT / "data_synth"
+MODELS_DIR = ROOT / "models"
+OUTPUTS_DIR = ROOT / "outputs"
+
+# Classes
+ANIMALS = ["dog", "cat", "sheep", "cow", "rooster"]
+BACKGROUND = "others"
+ALL_FOLDERS = ANIMALS + [BACKGROUND]
+
+# Audio
+SR = 22050  # sample rate used everywhere in the project
+
+# Silence trimming (used to find the real active part of ESC-50 clips)
+TOP_DB = 35
+FRAME_LENGTH = 1024
+HOP_LENGTH = 256
+
+# ESC-50 target id -> name (file name format: fold-sourceID-take-target.wav)
+ESC50_TARGETS = {
+    0: "dog", 1: "rooster", 2: "pig", 3: "cow", 4: "frog", 5: "cat",
+    6: "hen", 7: "insects", 8: "sheep", 9: "crow", 10: "rain",
+    11: "sea_waves", 12: "crackling_fire", 13: "crickets",
+    14: "chirping_birds", 15: "water_drops", 16: "wind",
+    17: "pouring_water", 18: "toilet_flush", 19: "thunderstorm",
+    20: "crying_baby", 21: "sneezing", 22: "clapping", 23: "breathing",
+    24: "coughing", 25: "footsteps", 26: "laughing", 27: "brushing_teeth",
+    28: "snoring", 29: "drinking_sipping", 30: "door_wood_knock",
+    31: "mouse_click", 32: "keyboard_typing", 33: "door_wood_creaks",
+    34: "can_opening", 35: "washing_machine", 36: "vacuum_cleaner",
+    37: "clock_alarm", 38: "clock_tick", 39: "glass_breaking",
+    40: "helicopter", 41: "chainsaw", 42: "siren", 43: "car_horn",
+    44: "engine", 45: "train", 46: "church_bells", 47: "airplane",
+    48: "fireworks", 49: "hand_saw",
+}
+
+# Segmentation (hysteresis on high-passed RMS energy)
+HP_CUTOFF_HZ = 200     # remove low-frequency rumble before measuring energy
+SMOOTH_FRAMES = 5      # median filter length on the dB envelope
+FLOOR_PCT = 5          # percentile used as noise floor estimate
+HIGH_DB = 12.0         # an event must reach floor + HIGH_DB somewhere
+LOW_DB = 6.0           # boundaries extend down to floor + LOW_DB
+MIN_EVENT_S = 0.15     # drop blobs shorter than this
+MERGE_GAP_S = 0.30     # merge blobs separated by less than this
+SNAP_END_S = 0.6       # snap event end to trailing zero padding if closer than this
+
+# Review flags
+MAX_ACTIVE_FRAC = 0.85  # active share of the non-padded clip
+MAX_EVENT_S = 3.0       # a single event longer than this is suspicious
+MIN_CONTRAST_DB = 12.0  # p95 - floor; below this the clip is too flat
+
+# Annotations (versioned in git) and split
+ANNOT_DIR = ROOT / "annotations"
+SPLIT_RATIOS = (0.70, 0.15, 0.15)   # train / val / test
+SEED = 42
