@@ -59,3 +59,22 @@ MIN_CONTRAST_DB = 12.0  # p95 - floor; below this the clip is too flat
 ANNOT_DIR = ROOT / "annotations"
 SPLIT_RATIOS = (0.70, 0.15, 0.15)   # train / val / test
 SEED = 42
+
+# Splits
+SPLITS = ("train", "val", "test")
+
+# Synthetic scenes
+SCENE_DUR_S = 60.0
+LABEL_HOP_S = 0.02              # frame resolution of ground-truth label matrices
+EVENTS_PER_SCENE = (4, 12)      # min / max number of animal events per scene
+P_EMPTY_SCENE = 0.10            # scenes with background only ("say nothing")
+OVERLAP_PROBS = (0.2, 0.6)      # per-scene chance an event is stacked on another
+MIN_SAME_CLASS_GAP_S = 0.6      # same-class events never touch (would merge into one)
+MAX_CONCURRENT = 3              # max animals vocalizing at once
+BG_DB_RANGE = (-40.0, -25.0)    # background RMS level (dBFS)
+SNR_RANGE_DB = (3.0, 20.0)      # event RMS above background RMS
+MAX_EVENT_RMS_DB = -12.0        # cap on event loudness (avoids clipping)
+FADE_S = 0.01                   # fade in/out on each event (avoids clicks)
+BG_XFADE_S = 0.25               # crossfade between concatenated background clips
+PINK_REL_DB = -10.0             # pink noise level relative to the background clips
+BG_OTHERS_GAIN_DB = (-25.0, 0.0)  # level of 'others' clips vs pink noise floor (per scene)
