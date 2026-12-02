@@ -40,7 +40,22 @@ ESC50_TARGETS = {
     48: "fireworks", 49: "hand_saw",
 }
 
-# Adaptive segmentation (noise-floor based)
-MARGIN_DB = 9.0      # energy above the noise floor to count as active
-MIN_EVENT_S = 0.10   # drop active blobs shorter than this
-MERGE_GAP_S = 0.30   # merge active blobs separated by less than this
+# Segmentation (hysteresis on high-passed RMS energy)
+HP_CUTOFF_HZ = 200     # remove low-frequency rumble before measuring energy
+SMOOTH_FRAMES = 5      # median filter length on the dB envelope
+FLOOR_PCT = 5          # percentile used as noise floor estimate
+HIGH_DB = 12.0         # an event must reach floor + HIGH_DB somewhere
+LOW_DB = 6.0           # boundaries extend down to floor + LOW_DB
+MIN_EVENT_S = 0.15     # drop blobs shorter than this
+MERGE_GAP_S = 0.30     # merge blobs separated by less than this
+SNAP_END_S = 0.6       # snap event end to trailing zero padding if closer than this
+
+# Review flags
+MAX_ACTIVE_FRAC = 0.85  # active share of the non-padded clip
+MAX_EVENT_S = 3.0       # a single event longer than this is suspicious
+MIN_CONTRAST_DB = 12.0  # p95 - floor; below this the clip is too flat
+
+# Annotations (versioned in git) and split
+ANNOT_DIR = ROOT / "annotations"
+SPLIT_RATIOS = (0.70, 0.15, 0.15)   # train / val / test
+SEED = 42
