@@ -84,3 +84,8 @@ N_FFT = 1024
 N_MFCC = 20
 CONTEXT_S = 0.5         # window for context mean/std features
 TRAIN_STRIDE = 3        # keep every 3rd frame for training (frames are highly correlated)
+
+# Post-processing / event evaluation
+POST_PATH = MODELS_DIR / "postprocess.json"
+EVAL_COLLAR_S = 0.5     # tolerance on onset and offset (project rule)
+LOW_RATIO = 0.6         # hysteresis: events extend down to LOW_RATIO * threshold
