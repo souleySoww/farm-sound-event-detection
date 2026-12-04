@@ -2,9 +2,36 @@
 
 Detect dog, cat, sheep, cow and rooster calls in a continuous WAV recording. Both models support simultaneous calls and output a JSON event list and a PNG spectrogram with a timeline for each animal. Event timestamps are in seconds from the beginning of the file. Background is represented by frames with no active animal.
 
-## Run the trained models
+## Run the 25-call demo
 
-From the repository root, activate the local Python environment. The trained checkpoints and demo WAV are already present in this working folder.
+Clone the `farm-sound-defense` branch to get the combined WAV and all 25 individual clips.
+
+```bash
+git clone --branch farm-sound-defense https://github.com/souleySoww/farm-sound-event-detection.git
+cd farm-sound-event-detection
+```
+
+On macOS or Linux, install Python 3.12 and run these setup and training commands once per checkout:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m src.synth
+python -m src.model_deep
+```
+
+With the environment active, run detection on all 25 calls in a single recording:
+
+```bash
+python -m src.detect demo/farm_25_calls.wav --model deep --output-dir outputs/team_demo
+```
+
+The command creates `farm_25_calls_deep.json` and `farm_25_calls_deep.png` under `outputs/team_demo/`. The [reference JSON](demo/farm_25_calls_reference.json) contains five call placements per animal. The tested model returned 53 detections for the 25 placements. The [individual clips ZIP](demo/selected-animal-calls.zip) includes the cleaned WAVs and their source registry. See the [demo guide](demo/README.md) for Windows setup.
+
+## Run both models on a held-out scene
+
+Train both models using the rebuild steps below before running the comparisons.
 
 On macOS, XGBoost requires the OpenMP runtime. Install it with `brew install libomp`, or, if your environment already contains scikit-learn’s OpenMP library, expose it in the current shell:
 
@@ -19,14 +46,6 @@ python -m src.detect data_synth/test/scene_0000.wav --model classic
 ```
 
 Replace the demo WAV path with your recording. Results go to `outputs/<recording>_<model>.json` and `outputs/<recording>_<model>.png`. Use `--output-dir` to choose another folder.
-
-## Clean demo audio
-
-This working folder includes `outputs/clean_audio/farm_clean_demo.wav` and one WAV per animal in the same folder. The 26-second demo uses high-contrast held-out ESC-50 calls with silent gaps and an overlapping cow and rooster. The clips have light rumble filtering and boundary fades. The source recordings can retain ambient sound. No background track was mixed in. The reference JSON records clip provenance and placement times.
-
-```bash
-python -m src.detect outputs/clean_audio/farm_clean_demo.wav --model deep --output-dir outputs/clean_audio
-```
 
 ## Rebuild and evaluate
 
