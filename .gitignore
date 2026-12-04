@@ -1,17 +1,13 @@
-# environnement
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
 
-# données lourdes (on garde le seed dataset si petit, voir note)
+# heavy / generated data
 data_external/*
 !data_external/sources.csv
 data_synth/
 outputs/
-models/
-
-# OS / éditeur
-.DS_Store
-.vscode/
-.idea/
