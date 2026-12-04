@@ -5,7 +5,9 @@ __pycache__/
 .ipynb_checkpoints/
 
 # données lourdes (on garde le seed dataset si petit, voir note)
-data_external/
+!data_external/
+data_external/*
+!data_external/sources.csv
 data_synth/
 outputs/
 models/
