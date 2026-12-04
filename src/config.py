@@ -78,3 +78,9 @@ FADE_S = 0.01                   # fade in/out on each event (avoids clicks)
 BG_XFADE_S = 0.25               # crossfade between concatenated background clips
 PINK_REL_DB = -10.0             # pink noise level relative to the background clips
 BG_OTHERS_GAIN_DB = (-25.0, 0.0)  # level of 'others' clips vs pink noise floor (per scene)
+
+# Classic features
+N_FFT = 1024
+N_MFCC = 20
+CONTEXT_S = 0.5         # window for context mean/std features
+TRAIN_STRIDE = 3        # keep every 3rd frame for training (frames are highly correlated)
