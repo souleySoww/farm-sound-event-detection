@@ -8,6 +8,7 @@ __pycache__/
 data_external/
 data_synth/
 outputs/
+models/
 
 # OS / éditeur
 .DS_Store

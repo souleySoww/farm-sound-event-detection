@@ -165,6 +165,8 @@ def main():
     ap.add_argument("--n_test", type=int, default=20)
     ap.add_argument("--dur", type=float, default=SCENE_DUR_S)
     args = ap.parse_args()
+    if args.dur < 2 or min(args.n_train, args.n_val, args.n_test) < 1:
+        ap.error("Use a duration of at least two seconds and positive split counts.")
     counts = dict(train=args.n_train, val=args.n_val, test=args.n_test)
 
     OUTPUTS_DIR.mkdir(exist_ok=True)
@@ -173,6 +175,13 @@ def main():
     for k, split in enumerate(SPLITS):
         out_dir = SYNTH_DIR / split
         out_dir.mkdir(parents=True, exist_ok=True)
+        for cache in SYNTH_DIR.glob(f"cache_*_{split}.npz"):
+            cache.unlink()
+        for old in out_dir.iterdir():
+            prefix, _, index = old.stem.partition("_")
+            if (prefix == "scene" and index.isdecimal()
+                    and old.suffix in {".wav", ".json"} and int(index) >= counts[split]):
+                old.unlink()
         rng = np.random.default_rng(SEED + k)   # one reproducible stream per split
         all_events, overlap_frames, active_frames = [], 0, 0
 
