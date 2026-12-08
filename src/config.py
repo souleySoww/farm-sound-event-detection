@@ -89,3 +89,13 @@ TRAIN_STRIDE = 3        # keep every 3rd frame for training (frames are highly c
 POST_PATH = MODELS_DIR / "postprocess.json"
 EVAL_COLLAR_S = 0.5     # tolerance on onset and offset (project rule)
 LOW_RATIO = 0.6         # hysteresis: events extend down to LOW_RATIO * threshold
+
+# Deep learning
+N_MELS = 64
+DL_PATH = MODELS_DIR / "dl.pt"
+DL_EPOCHS = 40
+DL_PATIENCE = 8         # early stopping on val frame F1
+DL_BATCH = 16
+DL_CROP_S = 10.0
+DL_CROPS_PER_SCENE = 6  # random crops drawn per scene and per epoch
+DL_LR = 1e-3
