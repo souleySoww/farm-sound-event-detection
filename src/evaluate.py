@@ -1,7 +1,7 @@
 """Frame-level metrics for multi-label predictions."""
 import numpy as np
 import pandas as pd
-
+from src.config import EVAL_COLLAR_S
 from src.config import ANIMALS
 
 
@@ -96,6 +96,57 @@ def main():
     print(f"Test scenes: {len(paths)}")
     print(event.round(3).to_string())
     print(f"Macro event F1: {event.f1.mean():.3f}")
+
+
+# --- Event-level evaluation ---------------------------------------------------
+
+def event_counts(ref, est, collar=EVAL_COLLAR_S, onset_only=False):
+    """Greedy per-class matching of estimated to reference events.
+    A match needs onset (and offset unless onset_only) within +/- collar.
+    Returns {animal: [tp, fp, fn]}."""
+    out = {}
+    for a in ANIMALS:
+        R = [(float(r["event_start"]), float(r["event_end"])) for r in ref if r["animal"] == a]
+        E = [(float(e["event_start"]), float(e["event_end"])) for e in est if e["animal"] == a]
+        used, tp = set(), 0
+        for es, ee in sorted(E):
+            best, best_d = None, None
+            for k, (rs, re_) in enumerate(R):
+                if k in used or abs(es - rs) > collar:
+                    continue
+                if not onset_only and abs(ee - re_) > collar:
+                    continue
+                d = abs(es - rs)
+                if best is None or d < best_d:
+                    best, best_d = k, d
+            if best is not None:
+                used.add(best)
+                tp += 1
+        out[a] = [tp, len(E) - tp, len(R) - tp]
+    return out
+
+
+def add_counts(total, new):
+    for a, v in new.items():
+        total.setdefault(a, [0, 0, 0])
+        total[a] = [x + y for x, y in zip(total[a], v)]
+    return total
+
+
+def counts_to_df(total):
+    rows = []
+    for a in ANIMALS:
+        tp, fp, fn = total.get(a, [0, 0, 0])
+        p, r = tp / max(tp + fp, 1), tp / max(tp + fn, 1)
+        rows.append(dict(cls=a, tp=tp, fp=fp, fn=fn, precision=p, recall=r,
+                         f1=2 * p * r / max(p + r, 1e-9)))
+    df = pd.DataFrame(rows).set_index("cls")
+    tp, fp, fn = df.tp.sum(), df.fp.sum(), df.fn.sum()
+    p, r = tp / max(tp + fp, 1), tp / max(tp + fn, 1)
+    df.loc["micro"] = [tp, fp, fn, p, r, 2 * p * r / max(p + r, 1e-9)]
+    df.loc["macro_f1"] = [np.nan] * 5 + [df.loc[ANIMALS, "f1"].mean()]
+    return df.round(3)
+
 
 
 if __name__ == "__main__":
