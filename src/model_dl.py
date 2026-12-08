@@ -113,15 +113,15 @@ def main():
                 print("early stopping")
                 break
 
-        model.load_state_dict(best_state)
-        P = np.vstack([predict_proba(dict(model=model), x) for x in Xva])
-        print("\nVal, threshold 0.5:")
-        print(frame_metrics(Yv, P >= 0.5))
-        thr = tune_thresholds(Yv, P)
-        print("\nVal, tuned thresholds:", thr.round(2))
-        print(frame_metrics(Yv, P >= thr))
-        torch.save(dict(state=best_state, thresholds=[float(t) for t in thr]), DL_PATH)
-        print(f"\nSaved {DL_PATH}")
+    model.load_state_dict(best_state)
+    P = np.vstack([predict_proba(dict(model=model), x) for x in Xva])
+    print("\nVal, threshold 0.5:")
+    print(frame_metrics(Yv, P >= 0.5))
+    thr = tune_thresholds(Yv, P)
+    print("\nVal, tuned thresholds:", thr.round(2))
+    print(frame_metrics(Yv, P >= thr))
+    torch.save(dict(state=best_state, thresholds=[float(t) for t in thr]), DL_PATH)
+    print(f"\nSaved {DL_PATH}")
 
 
 if __name__ == "__main__":
