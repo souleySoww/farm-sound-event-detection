@@ -25,13 +25,13 @@ class CRNN(nn.Module):
         self.cnn = nn.Sequential(block(1, 16), block(16, 32), block(32, 64))
         self.gru = nn.GRU(64 * (n_mels // 8), 96, batch_first=True, bidirectional=True)
         self.drop = nn.Dropout(0.3) 
-        self.out = nn.linear(192, n_out)
+        self.out = nn.Linear(192, n_out)
 
 
     def forward(self, x):
         x = self.cnn(self.bn_in(x.unsqueeze(1)))
         B, C, T, F = x.shape
-        x, _ = self.gru(x.permute(0, 2, 1, 3)).reshape(B, T, C * F)
+        x, _ = self.gru(x.permute(0, 2, 1, 3).reshape(B, T, C * F))
         return self.out(self.drop(x))
 
 
@@ -42,7 +42,7 @@ def predict_proba(bundle, L):
     model = bundle["model"]
     model.eval()
     x = torch.from_numpy(L).unsqueeze(0).to(DEVICE)
-    return torch.sigmoid(model(x))[0].cpu.numpy
+    return torch.sigmoid(model(x))[0].cpu().numpy()
 
 
 def load_bundle(path=DL_PATH):
@@ -57,7 +57,7 @@ def augment(x, rng):
     """Frequency masking + small level offset (time masks could erase labelled events)."""
     x = x.copy()
     w = int(rng.integers(0, 9))
-    f0 = int(rng.integers(0, N_MELS, - w))
+    f0 = int(rng.integers(0, N_MELS - w))
     x[:, f0:f0 + w] = 0
     return x + rng.normal(0, 0.5)
 
