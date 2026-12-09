@@ -1,0 +1,23 @@
+Model: classic, split: test, params: {'thr': [0.25, 0.25, 0.75, 0.7000000000000001, 0.45], 'thr_mode': 'clipped', 'params': {'smooth_s': 0.2, 'gap_s': 0.35, 'min_dur_s': 0.4}}
+
+Strict (onset AND offset within +/-0.5 s):
+            tp    fp    fn  precision  recall     f1
+cls                                                 
+dog       24.0  33.0  11.0      0.421   0.686  0.522
+cat        3.0  18.0  18.0      0.143   0.143  0.143
+sheep     25.0  14.0   6.0      0.641   0.806  0.714
+cow        8.0   8.0  20.0      0.500   0.286  0.364
+rooster   18.0  18.0   9.0      0.500   0.667  0.571
+micro     78.0  91.0  64.0      0.462   0.549  0.502
+macro_f1   NaN   NaN   NaN        NaN     NaN  0.463
+
+Onset only:
+            tp    fp    fn  precision  recall     f1
+cls                                                 
+dog       30.0  27.0   5.0      0.526   0.857  0.652
+cat        7.0  14.0  14.0      0.333   0.333  0.333
+sheep     25.0  14.0   6.0      0.641   0.806  0.714
+cow       10.0   6.0  18.0      0.625   0.357  0.455
+rooster   24.0  12.0   3.0      0.667   0.889  0.762
+micro     96.0  73.0  46.0      0.568   0.676  0.617
+macro_f1   NaN   NaN   NaN        NaN     NaN  0.583
