@@ -22,6 +22,8 @@ def probs_to_events(P, thr, smooth_s, gap_s, min_dur_s,
 
     events = []
     for j, animal in enumerate(ANIMALS):
+        gap_j = gap_s[j] if np.ndim(gap_s) else gap_s         
+        min_j = min_dur_s[j] if np.ndim(min_dur_s) else min_dur_s
         p, t = Ps[:, j], thr[j]
         labels, _ = label(p >= t * low_ratio)           # hysteresis: low threshold...
         keep = np.unique(labels[p >= t])                # ...regions reaching the high one
@@ -29,12 +31,12 @@ def probs_to_events(P, thr, smooth_s, gap_s, min_dur_s,
 
         merged = []
         for s, e in mask_to_segments(mask):
-            if merged and (s - merged[-1][1]) * hop <= gap_s:   # gap filling
+            if merged and (s - merged[-1][1]) * hop <= gap_j:   # gap filling
                 merged[-1][1] = e
             else:
                 merged.append([s, e])
         for s, e in merged:
-            if (e - s) * hop >= min_dur_s:                      # minimum duration
+            if (e - s) * hop >= min_j:                      # minimum duration
                 events.append(dict(event_start=s * hop, event_end=e * hop, animal=animal))
     return sorted(events, key=lambda d: d["event_start"])
 
